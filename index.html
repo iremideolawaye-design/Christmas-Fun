@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Merry Christmas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+
+    <!-- ============ LANDING ============ -->
+    <section id="home" class="view on">
+        <header class="hero">
+            <h1 class="title">Merry Christmas!</h1>
+            <p class="count" id="count">&nbsp;</p>
+        </header>
+        <div class="treewrap" id="treewrap">
+            <svg id="tree" viewBox="0 0 400 470" role="button" tabindex="0" aria-label="Animated Christmas tree. Press to change the lights.">
+                <defs>
+                    <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9d62"/><stop offset="1" stop-color="#16583a"/></linearGradient>
+                    <radialGradient id="glow"><stop offset="0" stop-color="#fff2b0" stop-opacity=".9"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+                </defs>
+                <ellipse cx="200" cy="446" rx="165" ry="16" fill="#000" opacity=".3"/>
+                <g id="sway">
+                    <rect x="182" y="350" width="36" height="66" rx="4" fill="#7a4622"/><rect x="200" y="350" width="18" height="66" fill="#000" opacity=".2"/>
+                    <g class="tier t3"><path d="M200 160 L332 365 Q200 388 68 365 Z" fill="url(#gt)" stroke="#16583a" stroke-width="6" stroke-linejoin="round"/><path d="M200 160 L332 365 Q266 380 200 380 Z" fill="#000" opacity=".17"/><path d="M200 162 L70 363" stroke="#8ee0a8" stroke-width="3" opacity=".45"/></g>
+                    <g class="tier t2"><path d="M200 95 L302 270 Q200 290 98 270 Z" fill="url(#gt)" stroke="#16583a" stroke-width="6" stroke-linejoin="round"/><path d="M200 95 L302 270 Q251 284 200 284 Z" fill="#000" opacity=".17"/><path d="M200 97 L100 268" stroke="#8ee0a8" stroke-width="3" opacity=".45"/></g>
+                    <g class="tier t1"><path d="M200 35 L264 180 Q200 196 136 180 Z" fill="url(#gt)" stroke="#16583a" stroke-width="6" stroke-linejoin="round"/><path d="M200 35 L264 180 Q232 190 200 190 Z" fill="#000" opacity=".17"/><path d="M200 37 L138 178" stroke="#8ee0a8" stroke-width="3" opacity=".45"/></g>
+                    <g id="deco"></g>
+                    <g transform="translate(200 34)"><g class="star"><circle r="40" fill="url(#glow)"/><path d="M0-24 7-8 24-7 11 4 15 21 0 12-15 21-11 4-24-7-7-8Z" fill="#f6c945" stroke="#b5851a" stroke-width="2" stroke-linejoin="round"/></g></g>
+                </g>
+                <g>
+                    <rect x="92" y="388" width="74" height="54" rx="3" fill="#c8102e"/><rect x="88" y="380" width="82" height="14" rx="3" fill="#e0213f"/><rect x="123" y="380" width="12" height="62" fill="#f2c14e"/><rect x="135" y="388" width="31" height="54" fill="#000" opacity=".15"/>
+                    <rect x="236" y="398" width="62" height="44" rx="3" fill="#f2c14e"/><rect x="232" y="391" width="70" height="12" rx="3" fill="#f8d66f"/><rect x="262" y="391" width="10" height="51" fill="#c8102e"/><rect x="272" y="398" width="26" height="44" fill="#000" opacity=".13"/>
+                    <rect x="302" y="414" width="44" height="28" rx="3" fill="#fffaf2"/><rect x="319" y="414" width="9" height="28" fill="#1f8a4c"/><rect x="328" y="414" width="18" height="28" fill="#000" opacity=".1"/>
+                </g>
+            </svg>
+        </div>
+        <nav class="cta" aria-label="Sections">
+            <a class="btn" href="#card-maker"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Make a Christmas card</a>
+            <a class="btn gold" href="#games"><svg viewBox="0 0 24 24"><path d="M4 9h16v12H4zM2 6h20v4H2zM11 6h2v15h-2zM12 6C9 1 5 3 8 6m4 0c3-5 7-3 4 0"/></svg>Play Christmas games</a>
+            <a class="btn" href="#advent" style="background:#1f7a3f"><svg viewBox="0 0 24 24"><path d="M3 4h18v17H3zM3 9h18M8 2v4M16 2v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Open the advent calendar</a>
+            <a class="btn gold" href="#wish-list"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>My wish list</a>
+            <button class="btn ghost" id="musicBig" type="button"><svg viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z"/></svg><span>Play the carols</span></button>
+        </nav>
+        <p class="hint" id="treehint">Tap the tree to change the lights</p>
+    </section>
+
+    <!-- ============ CARD MAKER ============ -->
+    <section id="card-maker" class="view">
+        <div class="band">
+            <div class="top"><a class="btn ghost sm" href="#home">&larr; Home</a><a class="btn ghost sm" href="#games">Games</a><a class="btn ghost sm" href="#advent">Advent calendar</a><a class="btn ghost sm" href="#wish-list">Wish list</a></div>
+            <h2 class="vh">Make a Christmas card</h2>
+            <p class="lede">Pick a design, write your message, then choose a sticker and tap the card to place it.</p>
+            <div class="maker">
+                <div>
+                    <canvas id="card" width="900" height="600" aria-label="Your Christmas card preview"></canvas>
+                    <p class="tip" id="stkTip">Sticker selected: star. Tap the card to place it.</p>
+                </div>
+                <form class="ctrl" id="cform">
+                    <div class="lab">Design<div class="chips" id="themes"></div></div>
+                    <label>To<input id="cTo" value="Grandma" maxlength="40"></label>
+                    <label>Message idea<select id="cPreset"></select></label>
+                    <label>Message<textarea id="cMsg" rows="4" maxlength="260"></textarea></label>
+                    <label>From<input id="cFrom" value="Jamie" maxlength="40"></label>
+                    <label>Title lettering<select id="cFont"><option value="moc">Storybook</option><option value="gv">Script</option><option value="nun">Bold & round</option><option value="pac">Retro</option></select></label>
+                    <p class="note">Sample names filled in — change them to yours.</p>
+                    <div class="lab">Stickers<div class="stks" id="stks"></div></div>
+                    <label>Sticker size<input type="range" id="cSize" min="40" max="160" value="90"></label>
+                    <div class="row"><button type="button" class="btn ghost sm" id="undo">Undo sticker</button><button type="button" class="btn ghost sm" id="clear">Clear stickers</button></div>
+                    <div class="row"><button type="button" class="btn gold" id="save">Save card as image</button><button type="button" class="btn ghost sm" id="copy">Copy message</button></div>
+                    <p class="note" id="cStatus" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+        <div class="ov" id="saveov" hidden><div class="ovbox"><img id="saveimg" alt="Your finished Christmas card"><p>Press and hold (or right-click) the card and choose <b>Save image</b>.</p><button class="btn" id="closeov" type="button">Back to editing</button></div></div>
+    </section>
+
+    <!-- ============ GAMES ============ -->
+    <section id="games" class="view">
+        <div class="band">
+            <div class="top"><a class="btn ghost sm" href="#home">&larr; Home</a><a class="btn ghost sm" href="#card-maker">Card maker</a><a class="btn ghost sm" href="#advent">Advent calendar</a><a class="btn ghost sm" href="#wish-list">Wish list</a></div>
+            <h2 class="vh">Christmas games</h2>
+            <p class="lede">Six quick games for the holidays. Your best scores stay on this device.</p>
+            <div class="tabs" role="tablist">
+                <button class="tab" role="tab" aria-selected="true" data-g="catch">Present catch</button>
+                <button class="tab" role="tab" aria-selected="false" data-g="mem">Memory match</button>
+                <button class="tab" role="tab" aria-selected="false" data-g="scr">Word scramble</button>
+                <button class="tab" role="tab" aria-selected="false" data-g="pop">Pop the ornaments</button>
+                <button class="tab" role="tab" aria-selected="false" data-g="ttt">Stars vs snowflakes</button>
+                <button class="tab" role="tab" aria-selected="false" data-g="quiz">Christmas trivia</button>
+            </div>
+
+            <div class="panel" id="p-catch" role="tabpanel">
+                <h3>Present catch</h3>
+                <p>Slide Santa's sack to catch falling gifts. Stars are worth 3, coal costs a life. Move with your mouse, finger or arrow keys.</p>
+                <div class="gbox"><canvas id="cg" width="720" height="460"></canvas>
+                    <div class="gov" id="gov"><div><h4 id="govT">Ready, set, ho ho ho!</h4><p id="govP">You have 3 lives. It speeds up as you score.</p><button class="btn gold" id="gstart" type="button">Start game</button></div></div>
+                </div>
+            </div>
+
+            <div class="panel" id="p-mem" role="tabpanel" hidden>
+                <h3>Memory match</h3>
+                <p>Flip two cards at a time and find all eight pairs in as few moves as you can.</p>
+                <div class="stats">Moves <span id="mMoves">0</span> Time <span id="mTime">0:00</span> Best <span id="mBest">–</span></div>
+                <div class="mem" id="mem"></div>
+                <p class="msg" id="mMsg" aria-live="polite"></p>
+                <button class="btn ghost sm" id="mReset" type="button">Shuffle & restart</button>
+            </div>
+
+            <div class="panel" id="p-scr" role="tabpanel" hidden>
+                <h3>Word scramble</h3>
+                <p>Unscramble the Christmas word. Each hint costs 3 points.</p>
+                <div class="stats">Score <span id="sScore">0</span> Streak <span id="sStreak">0</span> Word <span id="sNum">1</span></div>
+                <div class="tiles" id="tiles"></div>
+                <p class="clue" id="clue"></p>
+                <form id="sform"><input id="sIn" autocomplete="off" aria-label="Your answer" placeholder="Type your answer"><button class="btn" type="submit">Check</button><button class="btn ghost sm" type="button" id="sHint">Hint</button><button class="btn ghost sm" type="button" id="sSkip">Skip</button></form>
+                <p class="msg" id="sMsg" aria-live="polite"></p>
+            </div>
+
+            <div class="panel" id="p-pop" role="tabpanel" hidden>
+                <h3>Pop the ornaments</h3>
+                <p>Ornaments pop out of the wreaths — tap them fast! Stars are worth 3, coal takes 2 away. You have 30 seconds.</p>
+                <div class="stats">Score <span id="pScore">0</span> Time <span id="pTime">30</span> Best <span id="pBest">0</span></div>
+                <div class="pgrid" id="pgrid"></div>
+                <p class="msg" id="pMsg" aria-live="polite"></p>
+                <button class="btn gold" id="pStart" type="button">Start popping</button>
+            </div>
+
+            <div class="panel" id="p-ttt" role="tabpanel" hidden>
+                <h3>Stars vs snowflakes</h3>
+                <p>Tic-tac-toe against the North Pole computer. You are the stars and you go first.</p>
+                <div class="stats">You <span id="tW">0</span> Computer <span id="tL">0</span> Ties <span id="tD">0</span></div>
+                <div class="ttt" id="ttt"></div>
+                <p class="msg" id="tMsg" aria-live="polite">Your move!</p>
+                <button class="btn ghost sm" id="tReset" type="button">New round</button>
+            </div>
+
+            <div class="panel" id="p-quiz" role="tabpanel" hidden>
+                <h3>Christmas trivia</h3>
+                <p>Ten questions about Christmas songs, stories and traditions.</p>
+                <div class="stats">Question <span id="qNum">1</span> of 10 &nbsp; Score <span id="qScore">0</span></div>
+                <p class="q" id="qText"></p>
+                <div class="opts" id="qOpts"></div>
+                <p class="msg" id="qMsg" aria-live="polite"></p>
+                <button class="btn gold" id="qNext" type="button" hidden>Next question</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ADVENT ============ -->
+    <section id="advent" class="view">
+        <div class="band">
+            <div class="top"><a class="btn ghost sm" href="#home">&larr; Home</a><a class="btn ghost sm" href="#card-maker">Card maker</a><a class="btn ghost sm" href="#games">Games</a><a class="btn ghost sm" href="#wish-list">Wish list</a></div>
+            <h2 class="vh">Advent calendar</h2>
+            <p class="lede">A new door opens every day in December. Tap a door to find a Christmas fact, something fun to do, a riddle or a kind note.</p>
+            <div class="board"><p class="astat" id="astat"></p><div class="doors" id="doors"></div></div>
+        </div>
+        <div class="ov" id="aov" hidden><div class="amodal" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+            <img id="aImg" alt=""><span class="akind" id="aKind"></span><h3 id="aTitle"></h3><p id="aText"></p>
+            <button class="btn ghost sm" id="aReveal" type="button" style="color:#a3122a;border-color:#e0c7a0">Show the answer</button><p class="ans" id="aAns" hidden></p>
+            <button class="btn" id="aClose" type="button">Close</button></div></div>
+    </section>
+
+    <!-- ============ WISH LIST ============ -->
+    <section id="wish-list" class="view">
+        <div class="band">
+            <div class="top"><a class="btn ghost sm" href="#home">&larr; Home</a><a class="btn ghost sm" href="#card-maker">Card maker</a><a class="btn ghost sm" href="#games">Games</a><a class="btn ghost sm" href="#advent">Advent calendar</a></div>
+            <h2 class="vh">Wish list</h2>
+            <p class="lede">Add something you're hoping for and why you should get it. Every wish hangs a new ornament on the tree.</p>
+            <div class="wl-hero">
+                <form class="wl-form" id="wlForm" autocomplete="off">
+                    <h3 id="wlFormTitle">Make a wish</h3>
+                    <label for="wlName">What do you want?</label>
+                    <input id="wlName" maxlength="80" placeholder="Like a cozy weekend getaway">
+                    <label for="wlWhy">Why should I get it? <span>(make your case)</span></label>
+                    <textarea id="wlWhy" maxlength="500" placeholder="I've been extra nice this year because…"></textarea>
+                    <p class="wl-err" id="wlErr" role="alert"></p>
+                    <button class="btn" id="wlSubmit" type="submit">Hang it on the tree</button>
+                    <button class="btn ghost sm" id="wlCancel" type="button" hidden style="color:#24302a;border-color:#d8ddd2;margin-top:8px">Cancel edit</button>
+                </form>
+                <div>
+                    <svg class="wl-tree" viewBox="0 0 300 380" role="img" aria-label="Christmas tree with one ornament per wish">
+                        <defs>
+                            <linearGradient id="wlg" x1="0" x2="1"><stop offset="0" stop-color="#3a9d62"/><stop offset=".55" stop-color="#1f6b3a"/><stop offset="1" stop-color="#14502b"/></linearGradient>
+                            <radialGradient id="wlshine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                            <radialGradient id="wlglow"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+                        </defs>
+                        <ellipse cx="150" cy="352" rx="135" ry="16" fill="#000" opacity=".25"/>
+                        <rect x="135" y="300" width="30" height="45" rx="4" fill="#6b4226"/>
+                        <polygon points="150,190 20,318 280,318" fill="url(#wlg)"/>
+                        <polygon points="150,120 40,250 260,250" fill="url(#wlg)"/>
+                        <polygon points="150,55 62,180 238,180" fill="url(#wlg)"/>
+                        <path d="M20 318 Q150 332 280 318 M40 250 Q150 264 260 250 M62 180 Q150 194 238 180" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>
+                        <g id="wlLights"></g><g id="wlOrns"></g>
+                        <circle cx="150" cy="48" r="34" fill="url(#wlglow)" class="wl-tw"/>
+                        <polygon points="150,22 157,40 177,41 161,53 167,72 150,61 133,72 139,53 123,41 143,40" fill="#f2c14e" stroke="#c99a16" stroke-width="2"/>
+                        <rect x="30" y="318" width="54" height="42" rx="4" fill="#c8102e"/><rect x="52" y="318" width="10" height="42" fill="#f2c14e"/><rect x="30" y="334" width="54" height="9" fill="#f2c14e"/>
+                        <rect x="205" y="326" width="64" height="34" rx="4" fill="#3a7bd5"/><rect x="232" y="326" width="10" height="34" fill="#fff"/>
+                        <rect x="166" y="336" width="36" height="26" rx="3" fill="#f2c14e"/><rect x="180" y="336" width="8" height="26" fill="#c8102e"/>
+                    </svg>
+                    <p class="wl-count" id="wlCount">&nbsp;</p>
+                </div>
+            </div>
+            <div class="wl-head">
+                <h3>Under the tree</h3>
+                <div class="wl-fil" role="group" aria-label="Filter wishes">
+                    <button class="wl-chip" type="button" data-f="all" aria-pressed="true">All</button>
+                    <button class="wl-chip" type="button" data-f="want" aria-pressed="false">Still wishing</button>
+                    <button class="wl-chip" type="button" data-f="got" aria-pressed="false">Got it</button>
+                </div>
+            </div>
+            <div class="wl-grid" id="wlList"></div>
+            <p class="wl-note" id="wlNote"></p>
+        </div>
+        <div class="wl-toast" id="wlToast" role="status"><span id="wlToastMsg"></span><button id="wlUndo" type="button">Undo</button></div>
+    </section>
+</main>
+
+<div class="player" aria-label="Christmas music">
+    <button id="mplay" type="button" aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="mico" d="M8 5v14l11-7z"/></svg></button>
+    <button id="mnext" type="button" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z"/></svg></button>
+    <div><small id="mstate">Tap anywhere to start the carols</small><select id="msel" aria-label="Choose a song"></select></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
